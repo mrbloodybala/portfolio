@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bala Murugan K | Full-Stack Web Developer</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --text: #e6edf7;
+      --muted: #9fb0c7;
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 16px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #0891b2;
+      --border: rgba(15, 23, 42, 0.1);
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      font-size: 1.05rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101a;
+      border: none;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .portrait-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      max-width: 340px;
+      justify-self: center;
+      width: 100%;
+    }
+
+    .portrait-card img {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .portrait-caption {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    /* Projects */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .project-list {
+      margin: 12px 0 0 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .project-list li + li {
+      margin-top: 6px;
+    }
+
+    /* Timeline / Education */
+    .item-meta {
+      font-size: 0.86rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .list-clean {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .list-clean li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Contact */
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .contact-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .copy-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      font-size: 0.88rem;
+      color: var(--accent);
+      min-height: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .grid-2, .grid-3, .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 44px;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 18px 6%;
+        gap: 14px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Bala Murugan<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="themeToggle" type="button" aria-label="Toggle theme">Light</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Full-Stack Web Developer</span>
+        <h1>Bala Murugan K</h1>
+        <p class="subtitle">
+          BCA graduate from Virudhunagar building end-to-end web applications with HTML, CSS, JavaScript,
+          PHP, and MySQL, alongside Python scripts for automated web data extraction.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+        </div>
+        <div class="meta-row">
+          <span>Virudhunagar, Tamil Nadu - 626001</span>
+          <span>•</span>
+          <span>Open to Full-Stack Roles</span>
+        </div>
+      </div>
+
+      <aside class="portrait-card">
+        <!-- Replace src below with the exact filename of your photo if hosting separately -->
+        <img src="img/1793029946948.jpg" alt="Portrait of Bala Murugan K" />
+        <div class="portrait-caption">
+          <strong>Bala Murugan K</strong>
+          <span>BCA • Web &amp; DB</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <p class="section-sub">Professional summary and core strengths.</p>
+      <div class="card">
+        <p class="muted">
+          Dynamic Full-Stack Web Developer and BCA graduate with hands-on expertise in developing end-to-end web
+          solutions. Strong technical acumen across front-end technologies (HTML, CSS, JavaScript) and server-side
+          development using PHP and MySQL. Skilled in automating web data extraction using Python scraping scripts,
+          with a focus on clean, maintainable code and performance optimization.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Technical &amp; Extracurricular Skills</h2>
+      <p class="section-sub">Stack and practical hardware/debugging experience.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Web &amp; Data Stack</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Python Scraping</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Problem Solving &amp; Hardware</h3>
+          <div class="tags">
+            <span class="tag">PC Assembly &amp; Troubleshooting</span>
+            <span class="tag">Debugging</span>
+            <span class="tag">Technical Problem Solving</span>
+            <span class="tag">Analysis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">Selected work from academic and personal builds.</p>
+      <div class="grid-2">
+        <article class="card project-card">
+          <div>
+            <div class="item-meta">E-Commerce Web App</div>
+            <h3>PC Build — E-Commerce Website for PC Parts</h3>
+            <ul class="project-list">
+              <li>Designed and developed an e-commerce platform for browsing and purchasing PC building components.</li>
+              <li>Built using HTML, CSS, JavaScript, and Python with a MySQL backend.</li>
+              <li>Focused on clean, intuitive UI/UX to simplify component selection for custom PC builders.</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Python</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div>
+            <div class="item-meta">Automation &amp; Tooling</div>
+            <h3>Web Data Extraction Scripts</h3>
+            <ul class="project-list">
+              <li>Automated structured data collection workflows using Python scraping scripts.</li>
+              <li>Prepared datasets to support catalog updates, comparisons, and backend storage.</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Automation</span>
+            <span class="tag">Data Parsing</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">Education &amp; Certifications</h2>
+      <p class="section-sub">Academic background and value-added coursework.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="item-meta">2023 – 2025</div>
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p class="muted">VHNSNC, Virudhunagar • Madurai Kamaraj University</p>
+          <p class="muted" style="margin-top: 8px;">67.0% marks • CGPA: 6.27</p>
+        </div>
+
+        <div class="card">
+          <div class="item-meta">2022 – 2023</div>
+          <h3>Higher Secondary (12th) – Computer Science</h3>
+          <p class="muted">KVSHSS</p>
+          <p class="muted" style="margin-top: 8px;">66.4% marks</p>
+        </div>
+
+        <div class="card">
+          <div class="item-meta">Certifications &amp; Training</div>
+          <h3>Courses</h3>
+          <ul class="list-clean">
+            <li>Python — freeCodeCamp</li>
+            <li>Greenfoot — Value Added Course</li>
+            <li>Hardware — Value Added Course</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Reach out for internships, junior full-stack roles, or collaborations.</p>
+      <div class="contact-box">
+        <div class="card">
+          <h3>Direct Details</h3>
+          <div class="contact-links">
+            <div class="contact-row">
+              <span>balamurugan.official17@gmail.com</span>
+              <button class="copy-btn" type="button" data-copy="balamurugan.official17@gmail.com">Copy</button>
+            </div>
+            <div class="contact-row">
+              <span>+91 6374007586</span>
+              <button class="copy-btn" type="button" data-copy="+916374007586">Copy</button>
+            </div>
+            <div class="contact-row">
+              <span>Virudhunagar, TN - 626001</span>
+            </div>
+          </div>
+          <div class="hero-cta" style="margin-top: 18px; margin-bottom: 0;">
+            <!-- Update href values with your actual profile URLs -->
+            <a href="https://www.linkedin.com/in/bala-murugan-271972355/" target="_blank" class="btn btn-ghost" id="linkedinLink">LinkedIn</a>
+            <a href="https://github.com/mrbloodybala?tab=repositories" target="_blank" class="btn btn-ghost" id="githubLink">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Send a Message</h3>
+          <form id="contactForm">
+            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Your Email" required />
+            <textarea name="message" rows="4" placeholder="Tell me about the opportunity or project..." required></textarea>
+            <button type="submit" class="btn btn-primary">Compose Email</button>
+            <div class="form-status" id="formStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Bala Murugan K. Built with HTML, CSS &amp; JavaScript.
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+      themeToggle.textContent = "Dark";
+    }
+    themeToggle.addEventListener("click", () => {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      if (isLight) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("theme", "dark");
+        themeToggle.textContent = "Light";
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+        localStorage.setItem("theme", "light");
+        themeToggle.textContent = "Dark";
+      }
+    });
+
+    // Mobile nav
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    // Copy buttons
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const value = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(value);
+          const original = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => (btn.textContent = original), 1400);
+        } catch {
+          btn.textContent = "Failed";
+        }
+      });
+    });
+
+    // Contact form -> mailto composer (works without a backend)
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(contactForm);
+      const name = encodeURIComponent(data.get("name"));
+      const email = encodeURIComponent(data.get("email"));
+      const message = encodeURIComponent(data.get("message"));
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${data.get("name")}`);
+      const body = encodeURIComponent(`From: ${data.get("name")} (${data.get("email")})\n\n${data.get("message")}`);
+      window.location.href = `mailto:balamurugan.official17@gmail.com?subject=${subject}&body=${body}`;
+      formStatus.textContent = "Opening your email client...";
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
